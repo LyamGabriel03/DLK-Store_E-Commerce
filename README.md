@@ -78,7 +78,7 @@ DLK-Store-E-Commerce/
 ├── index.html                 # Página principal da loja
 ├── about.html                 # Página institucional
 └── README.md                  # Documentação do projeto
-
+```
 
 ## 👨‍💻 Autor
 
