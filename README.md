@@ -27,7 +27,7 @@ A **DLK Store** é uma aplicação web de e-commerce que simula uma loja complet
 
 ## ✨ Funcionalidades
 
-- **Cabeçalho Interativo:** Logotipo com efeito de transição, barra de pesquisa estilizada, perfil de usuário e contador dinâmico na sacola de compras.
+- **Cabeçalho Interativo:** Logotipo com efeito de transição, perfil de usuário e contador dinâmico na sacola de compras.
 - **Banner Hero & Benefícios:** Seção de destaque promocional seguida por 6 quadros informativos sobre os diferenciais da loja (Frete Grátis, Suporte 24/7, Troca Grátis por 30 dias, Pagamentos Seguros, Garantia de Qualidade e Eco-Sustentável).
 - **Catálogo Dinâmico via API:** Carregamento automático de produtos e categorias diretamente da *Fake Store API*.
 - **Filtro por Categorias:** Alternância fluida entre *Todos os produtos*, *Eletrônicos*, *Joalheria*, *Moda Masculina* e *Moda Feminina* com tradução automática.
