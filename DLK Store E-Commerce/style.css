@@ -1,3 +1,4 @@
+/* 1. Reset e configurações globais */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -15,14 +16,12 @@ body {
     font-style: normal;
 }
 
+/* 2. Header e Navegação superior */
 .header {
     width: 100%;
     background-color: #ffffff;
     border-bottom: 1px solid #e5e7eb;
-    padding: 12px 32px 0 32px;
-    margin-bottom: 0;
-    padding-top: 12px;
-    padding-bottom: 12px;
+    padding: 12px 32px;
 }
 
 .header-top {
@@ -30,9 +29,6 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 24px;
-    padding-bottom: 16px;
-    padding-bottom: 0;
-    margin-bottom: 0;
 }
 
 .logo {
@@ -64,20 +60,21 @@ body {
     transition: color 0.3s ease;
 }
 
-.logo-text .dot {
+.logo-text .dot,
+.logo:hover .logo-text,
+.nav-item:hover,
+.nav-item.active,
+.footer-link:hover {
     color: #4f46e5;
 }
 
-.logo:hover .logo-text {
-    color: #4f46e5;
-}
-
+/* Barra de Pesquisa */
 .search-bar {
-    width: 1000px;
+    width: 100%;
     max-width: 900px;
     position: relative;
     display: flex;
-    align-items: center
+    align-items: center;
 }
 
 .search-icon {
@@ -107,6 +104,7 @@ body {
     background-color: #e2e8f0;
 }
 
+/* Ações do Usuário e Carrinho */
 .user-actions {
     display: flex;
     align-items: center;
@@ -134,10 +132,6 @@ body {
 .action-btn svg {
     width: 22px;
     height: 22px;
-}
-
-.cart-btn {
-    position: relative;
 }
 
 .cart-badge {
@@ -178,20 +172,18 @@ body {
     color: #1f2937;
 }
 
+/* 3. Hero */
 .hero {
-    padding: 2rem 0;
-    margin-top: 0 !important;
-    margin-bottom: 0;
-    padding-top: 40px;
+    padding: 40px 0 2rem;
 }
 
 .hero *:first-child {
-  margin-top: 0;
+    margin-top: 0;
 }
 
 .hero-box {
     background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #d946ef 100%);
-    border-radius: calc(var(--radius) * 1.5);
+    border-radius: calc(var(--radius, 12px) * 1.5);
     padding: 3.5rem 3rem;
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -199,7 +191,7 @@ body {
     gap: 2rem;
     position: relative;
     overflow: hidden;
-    box-shadow: var(--shadow);
+    box-shadow: var(--shadow, 0 10px 25px -5px rgba(0, 0, 0, 0.1));
 }
 
 .hero-txt h1 {
@@ -207,7 +199,7 @@ body {
     font-weight: 800;
     line-height: 1.15;
     margin-bottom: 1rem;
-    color: #ffff;
+    color: #ffffff;
 }
 
 .hero-txt p {
@@ -227,6 +219,7 @@ body {
     border-radius: 9999px;
     font-weight: 600;
     text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .btn .arr {
@@ -240,27 +233,17 @@ body {
 }
 
 .btn-main {
-    background: #fff;
     color: #4f46e5;
 }
 
 .btn-main:hover {
     transform: translateY(-3px);
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
-    background: #f8fafc;
+    background-color: #f8fafc;
 }
 
-@keyframes float {
-
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-12px);
-    }
-}
+/* 4. Seção de Serviçoes / Benefícios */
+  
 
 #servico.box_s {
     display: grid;
@@ -270,7 +253,6 @@ body {
     max-width: 1400px;
     margin: 0 auto;
     padding: 20px 16px;
-    box-sizing: border-box;
 }
 
 .box-servicos {
@@ -283,7 +265,6 @@ body {
     align-items: center;
     text-align: center;
     height: 280px;
-    box-sizing: border-box;
 }
 
 img.servicosss {
@@ -298,7 +279,7 @@ img.servicosss {
     font-size: 18px;
     font-weight: 700;
     color: #111827;
-    margin: 0 0 1px 0;
+    margin-bottom: 1px;
     min-height: 42px;
     display: flex;
     align-items: center;
@@ -310,26 +291,14 @@ img.servicosss {
     font-size: 15px;
     color: #6b7280;
     line-height: 1.3;
-    margin: 0;
 }
 
-@media (max-width: 640px) {
-    #servico.box_s {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 1024px) {
-    .features-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
+     /* 5. Vitrine e filtros da loja*/
 
 .store-container {
     max-width: 1200px;
     margin: 30px auto;
     padding: 0 20px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 .header-nav {
@@ -350,13 +319,12 @@ img.servicosss {
     text-transform: capitalize;
     padding-bottom: 8px;
     border-bottom: 2px solid transparent;
-    transition: all 0.2s ease;
+    transition: color 0.2s ease, border-color 0.2s ease;
     cursor: pointer;
 }
 
 .nav-item:hover,
 .nav-item.active {
-    color: #4f46e5;
     border-bottom-color: #4f46e5;
 }
 
@@ -367,13 +335,13 @@ img.servicosss {
 }
 
 .product-card {
-    background: #ffffff;
+    background-color: #ffffff;
     border: 1px solid #e5e7eb;
     border-radius: 12px;
     padding: 16px;
     display: flex;
     flex-direction: column;
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .product-card:hover {
@@ -409,7 +377,7 @@ img.servicosss {
     font-size: 15px;
     font-weight: 700;
     color: #111827;
-    margin: 0 0 8px 0;
+    margin-bottom: 8px;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -477,6 +445,36 @@ img.servicosss {
     cursor: pointer;
 }
 
+.add-to-cart-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px 16px;
+    background-color: #4f46e5;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #4338ca;
+}
+
+.add-to-cart-btn:active {
+    transform: scale(0.98);
+}
+
+.add-to-cart-btn.added {
+    background-color: #059669;
+}
+
 .loading {
     grid-column: 1 / -1;
     text-align: center;
@@ -484,6 +482,9 @@ img.servicosss {
     color: #6b7280;
     padding: 40px 0;
 }
+
+
+   /* 6. Rodapé (FOOTER)*/
 
 .footer {
     width: 100%;
@@ -517,11 +518,6 @@ img.servicosss {
     text-decoration: none;
     cursor: pointer;
     transition: color 0.2s ease;
-    font-family: inherit;
-}
-
-.footer-link:hover {
-    color: #4f46e5;
 }
 
 .copyright {
@@ -529,32 +525,16 @@ img.servicosss {
     color: #9ca3af;
 }
 
-.add-to-cart-btn {
-  width: 100%;
-  margin-top: 12px;
-  padding: 10px 16px;
-  background-color: #4f46e5;
-  color: #ffffff;
-  border: none;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  transition: background-color 0.2s ease, transform 0.1s ease;
+/* 7. Responsividade */
+
+@media (max-width: 1024px) {
+    #servico.box_s {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
 
-.add-to-cart-btn:hover {
-  background-color: #4338ca;
-}
-
-.add-to-cart-btn:active {
-  transform: scale(0.98);
-}
-
-.add-to-cart-btn.added {
-  background-color: #059669;
+@media (max-width: 640px) {
+    #servico.box_s {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
